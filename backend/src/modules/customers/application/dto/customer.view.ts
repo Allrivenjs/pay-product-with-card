@@ -55,4 +55,3 @@ export class CustomerViewDto {
   })
   updatedAt!: string;
 }
-

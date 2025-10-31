@@ -42,9 +42,7 @@ export class CustomersRepository implements CustomersRepositoryPort {
       return ok(domainResult.value);
     } catch (e) {
       return err(
-        new RepositoryError(
-          `save failed: ${String((e as Error).message)}`,
-        ),
+        new RepositoryError(`save failed: ${String((e as Error).message)}`),
       );
     }
   }
@@ -78,9 +76,7 @@ export class CustomersRepository implements CustomersRepositoryPort {
       return ok(domainResult.value);
     } catch (e) {
       return err(
-        new RepositoryError(
-          `findById failed: ${String((e as Error).message)}`,
-        ),
+        new RepositoryError(`findById failed: ${String((e as Error).message)}`),
       );
     }
   }
@@ -93,9 +89,7 @@ export class CustomersRepository implements CustomersRepositoryPort {
         where: { email: email.trim().toLowerCase() },
       });
       if (!row) {
-        return err(
-          new NotFoundError(`Customer with email ${email} not found`),
-        );
+        return err(new NotFoundError(`Customer with email ${email} not found`));
       }
       const domainResult = Customer.create({
         id: row.id,
@@ -130,13 +124,14 @@ export class CustomersRepository implements CustomersRepositoryPort {
     entity.id = customer.id;
     entity.email = customer.email.trim().toLowerCase();
     entity.fullName = customer.fullName.trim();
-    entity.phone = customer.phone?.trim() ?? null;
-    entity.address = customer.address?.trim() ?? null;
-    entity.city = customer.city?.trim() ?? null;
-    entity.postalCode = customer.postalCode?.trim() ?? null;
+    entity.phone = customer.phone !== undefined ? customer.phone.trim() : null;
+    entity.address =
+      customer.address !== undefined ? customer.address.trim() : null;
+    entity.city = customer.city !== undefined ? customer.city.trim() : null;
+    entity.postalCode =
+      customer.postalCode !== undefined ? customer.postalCode.trim() : null;
     entity.createdAt = customer.createdAt;
     entity.updatedAt = customer.updatedAt;
     return entity;
   }
 }
-

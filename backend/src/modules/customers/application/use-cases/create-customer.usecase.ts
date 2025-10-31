@@ -23,9 +23,7 @@ export class CreateCustomerUseCase {
     // Si encuentra un cliente con ese email, es un error
     if (emailCheckResult.ok) {
       return err(
-        new ValidationError(
-          `Customer with email ${dto.email} already exists`,
-        ),
+        new ValidationError(`Customer with email ${dto.email} already exists`),
       );
     }
     // Si el error es NotFoundError, está bien, significa que el email está disponible
@@ -62,10 +60,9 @@ export class CreateCustomerUseCase {
     }
 
     // Guardar en repositorio
-    const saveResult = await this.customersRepository.save(customerResult.value);
-    return andThen(saveResult, (customer) =>
-      ok(mapCustomerToView(customer)),
+    const saveResult = await this.customersRepository.save(
+      customerResult.value,
     );
+    return andThen(saveResult, (customer) => ok(mapCustomerToView(customer)));
   }
 }
-

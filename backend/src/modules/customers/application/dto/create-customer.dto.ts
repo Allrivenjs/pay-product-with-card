@@ -63,4 +63,3 @@ export class CreateCustomerDto {
   @IsString({ message: 'Postal code must be a string' })
   postalCode?: string;
 }
-

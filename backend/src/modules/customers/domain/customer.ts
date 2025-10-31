@@ -36,9 +36,7 @@ export class Customer {
       const trimmedPhone = props.phone.trim();
       if (trimmedPhone.length === 0) {
         return err(
-          new ValidationError(
-            'Customer.phone must not be empty if provided',
-          ),
+          new ValidationError('Customer.phone must not be empty if provided'),
         );
       }
       // Validación básica de teléfono (puede mejorarse)
@@ -125,4 +123,3 @@ export class Customer {
     return this.props.updatedAt;
   }
 }
-

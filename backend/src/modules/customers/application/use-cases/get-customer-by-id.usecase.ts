@@ -21,4 +21,3 @@ export class GetCustomerByIdUseCase {
     return andThen(domainResult, (customer) => ok(mapCustomerToView(customer)));
   }
 }
-

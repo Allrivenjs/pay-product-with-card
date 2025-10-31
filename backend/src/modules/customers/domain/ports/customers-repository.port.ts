@@ -16,4 +16,3 @@ export interface CustomersRepositoryPort {
     email: string,
   ): Promise<Result<Customer, NotFoundError | RepositoryError>>;
 }
-

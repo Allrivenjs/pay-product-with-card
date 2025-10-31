@@ -38,4 +38,3 @@ import { FindCustomerByEmailUseCase } from './application/use-cases/find-custome
   exports: [CustomersRepository],
 })
 export class CustomersModule {}
-

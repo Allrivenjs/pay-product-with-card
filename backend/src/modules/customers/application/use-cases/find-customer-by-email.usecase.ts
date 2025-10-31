@@ -23,4 +23,3 @@ export class FindCustomerByEmailUseCase {
     return andThen(domainResult, (customer) => ok(mapCustomerToView(customer)));
   }
 }
-

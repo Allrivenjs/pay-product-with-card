@@ -14,4 +14,3 @@ export function mapCustomerToView(customer: Customer): CustomerViewDto {
     updatedAt: customer.updatedAt.toISOString(),
   };
 }
-

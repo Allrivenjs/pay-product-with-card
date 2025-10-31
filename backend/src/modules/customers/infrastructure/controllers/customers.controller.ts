@@ -1,4 +1,11 @@
-import { Controller, Get, Param, ParseUUIDPipe, Post, Body } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Body,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 import { CreateCustomerUseCase } from '../../application/use-cases/create-customer.usecase';
 import { GetCustomerByIdUseCase } from '../../application/use-cases/get-customer-by-id.usecase';
@@ -99,4 +106,3 @@ export class CustomersController {
     return await this.findCustomerByEmail.execute(email);
   }
 }
-
