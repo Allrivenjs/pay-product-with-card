@@ -4,6 +4,7 @@ import type { DataSourceOptions } from 'typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ProductsModule } from './modules/products/products.module';
+import { CustomersModule } from './modules/customers/customers.module';
 
 const dbPort: number = Number(process.env.DB_PORT ?? 5432);
 const typeOrmConfig: DataSourceOptions = {
@@ -21,6 +22,7 @@ const typeOrmConfig: DataSourceOptions = {
   imports: [
     TypeOrmModule.forRoot(typeOrmConfig as TypeOrmModuleOptions),
     ProductsModule,
+    CustomersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

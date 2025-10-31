@@ -24,6 +24,7 @@ async function bootstrap() {
     .setDescription('API para gestión de productos y pagos con tarjeta')
     .setVersion('1.0')
     .addTag('products')
+    .addTag('customers')
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
