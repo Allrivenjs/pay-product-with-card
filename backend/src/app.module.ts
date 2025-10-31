@@ -3,6 +3,7 @@ import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
 import type { DataSourceOptions } from 'typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { ProductsModule } from './modules/products/products.module';
 
 const dbPort: number = Number(process.env.DB_PORT ?? 5432);
 const typeOrmConfig: DataSourceOptions = {
@@ -17,7 +18,10 @@ const typeOrmConfig: DataSourceOptions = {
 };
 
 @Module({
-  imports: [TypeOrmModule.forRoot(typeOrmConfig as TypeOrmModuleOptions)],
+  imports: [
+    TypeOrmModule.forRoot(typeOrmConfig as TypeOrmModuleOptions),
+    ProductsModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
